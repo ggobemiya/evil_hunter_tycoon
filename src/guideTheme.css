@@ -1,0 +1,62 @@
+/* Shared guide layout; gameplay colours and calculator values remain local. */
+:root { --guide-teal: #087f78; --guide-ink: #203b43; --guide-line: #dce7e7; }
+html { background: #f3f7f7; }
+body { max-width: 1440px; }
+#app { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif; color: var(--guide-ink); font-size: 16px; line-height: 1.6; }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 32px; text-align: left; border-bottom: 1px solid var(--guide-line); }
+.site-brand { display: flex; align-items: center; gap: 12px; color: var(--guide-ink); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: white; background: var(--guide-teal); font-weight: 800; font-size: 14px; }
+.site-brand strong { display: block; font-size: 21px; letter-spacing: -.7px; }
+.site-brand small { color: #647b82; font-size: 12px; letter-spacing: 1px; }
+.site-header p { color: #647b82; margin: 0; font-size: 14px; }
+.guide-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px; padding: 28px 32px; align-items: start; }
+.site-navigation { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; text-align: left; }
+.nav-heading { color: #71868a; font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 8px 12px; }
+.site-navigation section { margin: 12px 0 20px; }
+.site-navigation h2 { font-size: 12px; color: #647b82; margin: 0 12px 6px; }
+.site-navigation nav button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; background: transparent; border-radius: 9px; color: #445e65; text-align: left; font-size: 14px; }
+.site-navigation nav button span { color: #809b9d; }
+.site-navigation nav button:hover { background: #e7f0ef; }
+.site-navigation nav button.selected { color: #07645e; background: #dcefeb; font-weight: 700; }
+.mobile-menu-toggle { display: none; }
+.guide-content { min-width: 0; border: 1px solid var(--guide-line); border-radius: 20px; padding: 28px; background: white; box-shadow: 0 6px 24px #214d4a05; }
+.guide-content > section { margin-top: 0; }
+.guide-content h3 { font-size: 23px; letter-spacing: -.6px; color: var(--guide-ink); }
+.guide-content h4 { color: var(--guide-ink); }
+.guide-content table { border-color: var(--guide-line); }
+.guide-content th, .guide-content td { border-color: var(--guide-line); }
+.guide-content thead th { background: #edf5f4; color: #345b60; }
+.guide-content button { border-radius: 8px; min-height: 44px; }
+.guide-content input:not([type=checkbox]):not([type=radio]):not([type=range]), .guide-content select { min-height: 44px; max-width: 100%; box-sizing: border-box; border: 1px solid #cbdcdd; border-radius: 7px; background-color: #fff; padding: 6px; font-size: 16px; color: #203b43; }
+.guide-content input[type=range] { accent-color: var(--guide-teal); min-height: 32px; }
+.guide-content input[type=checkbox], .guide-content input[type=radio] { accent-color: var(--guide-teal); }
+:where(button, input, select, summary, a):focus-visible { outline: 3px solid #0b9489; outline-offset: 3px; }
+.guide-content .final { background: #eaf7f2; border: 1px solid #c5e6d8; border-radius: 14px; padding: 20px; margin: 24px 0; color: #09685c; }
+.guide-content .equip { background: #f1f5fa; border-radius: 14px; padding: 16px; margin: 20px 0; }
+.guide-content .maker { color: #71868a; font-weight: 400; border-color: var(--guide-line); font-size: 12px; padding-top: 18px; }
+.guide-content .worldboss-guide { padding: 0; }
+.black-bg { inset: 0; max-width: none; display: grid; place-items: center; }
+.white-bg { position: static; transform: none; width: 100%; max-width: 520px; box-sizing: border-box; }
+@media (max-width: 900px) {
+  .site-header { padding: 16px 20px; } .site-header p { display: none; }
+  .guide-layout { display: block; padding: 16px; }
+  .site-navigation { position: static; max-height: none; overflow: visible; margin-bottom: 16px; }
+  .mobile-menu-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 64px; text-align: left; border: 1px solid var(--guide-line); background: white; border-radius: 12px; color: #07645e; font-weight: 700; }
+  .mobile-menu-toggle small { display: block; color: #71868a; font-weight: 400; font-size: 11px; }
+  .mobile-menu-toggle > span:last-child { font-size: 13px; }
+  .site-navigation nav { display: none; padding: 12px; background: white; border: 1px solid var(--guide-line); border-radius: 12px; margin-top: 8px; }
+  .site-navigation nav.expanded { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .nav-heading { display: none; } .site-navigation section { margin: 0; }
+  .guide-content { padding: 20px; border-radius: 16px; }
+}
+@media (max-width: 600px) {
+  .site-header { padding: 14px 16px; } .site-brand strong { font-size: 18px; } .site-brand small { font-size: 10px; }
+  .guide-layout { padding: 12px; } .guide-content { padding: 16px 12px; } .guide-content h3 { font-size: 21px; }
+  .guide-content .attack-table { display: block; min-width: 0; border: 0; }
+  .attack-table thead { display: none; }
+  .attack-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .attack-table tbody td { display: block; border: 0; padding: 0; text-align: left; min-width: 0; }
+  .attack-table tbody td::before { content: attr(data-label); display: block; margin-bottom: 5px; color: #647b82; font-size: 13px; }
+  .guide-content .attack-table select, .guide-content .attack-table input { width: 100%; }
+  .guide-content ol { padding-left: 22px; font-size: 14px; }
+}

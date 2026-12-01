@@ -11,33 +11,18 @@
     </div>
   </div>
 
-  <a href="/evil_hunter_tycoon"><img alt="evt_title" class="title_img" src="./assets/eht_title.png"></a>
-  <div>
-    <a class="hits" href="https://hits.sh/ggobemiya.github.io/evil_hunter_tycoon/">
-      <img alt="Hits" src="https://hits.sh/ggobemiya.github.io/evil_hunter_tycoon.svg?view=today-total"/>
+  <header class="site-header">
+    <a class="site-brand" href="/evil_hunter_tycoon" aria-label="이블헌터 가이드 홈">
+      <span class="brand-mark" aria-hidden="true">EHT</span>
+      <span><small>EVIL HUNTER TYCOON</small><strong>이블헌터 가이드</strong></span>
     </a>
-    <h2>이블 헌터 타이쿤 계산기</h2>
-  </div>
-
-  <!-- Tab Buttons -->
-  <div class="tab-buttons">
-    <button :class="{ active: activeTab === 'attack' }" @click="activeTab = 'attack'">공속 계산기</button>
-    <button :class="{ active: activeTab === 'move' }" @click="activeTab = 'move'">이속 계산기</button>
-    <button :class="{ active: activeTab === 'kills' }" @click="activeTab = 'kills'">킬수 계산기</button>
-    <button :class="{ active: activeTab === 'rune' }" @click="activeTab = 'rune'">룬 획득 정보</button>
-    <button :class="{ active: activeTab === 'dogam' }" @click="activeTab = 'dogam'">도감 / 확률</button>
-    <button :class="{ active: activeTab === 'pet' }" @click="activeTab = 'pet'">펫 장비</button>
-    <button :class="{ active: activeTab === 'formation' }" @click="activeTab = 'formation'">승전 진형 편집기</button>
-    <button :class="{ active: activeTab === 'league' }" @click="activeTab = 'league'">챌린저스 리그</button>
-    <button :class="{ active: activeTab === 'equipGrade' }" @click="activeTab = 'equipGrade'">장비 옵션 등급표</button>
-    <button :class="{ active: activeTab === 'relic' }" @click="activeTab = 'relic'">유물</button>
-    <button :class="{ active: activeTab === 'unique' }" @click="activeTab = 'unique'">유니크</button>
-    <button :class="{ active: activeTab === 'tempering' }" @click="activeTab = 'tempering'">담금질 옵션</button>
-    <button :class="{ active: activeTab === 'personalities' }" @click="activeTab = 'personalities'">성격</button>
-    <button :class="{ active: activeTab === 'jobSkills' }" @click="activeTab = 'jobSkills'">직업 / 스킬</button>
-    <button :class="{ active: activeTab === 'worldBossWeapons' }" @click="activeTab = 'worldBossWeapons'">월보 무기</button>
-  </div>
-
+    <p>헌터의 성장에 필요한 정보, 한곳에.</p>
+  </header>
+  <div class="guide-layout">
+    <SiteNavigation :active-tab="activeTab" @select="activeTab = $event" />
+    <main class="guide-content" id="guide-content">
+      <h3 v-if="activeTab === 'attack'">공속 계산기</h3>
+      <h3 v-if="activeTab === 'move'">이속 계산기</h3>
   <ReferenceTables v-show="activeTab === 'tempering'" kind="tempering" />
   <ReferenceTables v-show="activeTab === 'personalities'" kind="personalities" />
   <JobSkills v-show="activeTab === 'jobSkills'" />
@@ -53,8 +38,8 @@
       </th>
       </thead>
       <tbody>
-      <td>
-        <select v-model.trim.number="job" @change="change_job">
+      <td data-label="직업">
+        <select aria-label="직업" v-model.trim.number="job" @change="change_job">
           <option disabled value="">선택</option>
           <option value="0">버서커</option>
           <option value="1">소서러</option>
@@ -63,37 +48,37 @@
           <option value="4">다크나이트</option>
         </select>
       </td>
-      <td v-show="job===''"></td>
-      <td v-show="job===0">
-        <select v-model.trim.number="weapon_speed" @change="weapon_speed_cal">
+      <td data-label="무기" v-show="job===''"><select aria-label="무기" disabled><option>직업 먼저 선택</option></select></td>
+      <td data-label="무기" v-show="job===0">
+        <select aria-label="무기" v-model.trim.number="weapon_speed" @change="weapon_speed_cal">
           <option disabled value="">선택</option>
           <option value="2">고대,원시</option>
           <option value="2.2">콜로,월보</option>
         </select>
       </td>
-      <td v-show="job===1 || job===4">
-        <select v-model.trim.number="weapon_speed" @change="weapon_speed_cal">
+      <td data-label="무기" v-show="job===1 || job===4">
+        <select aria-label="무기" v-model.trim.number="weapon_speed" @change="weapon_speed_cal">
           <option disabled value="">선택</option>
           <option value="2.2">고대,원시</option>
           <option value="2.3">콜로,월보</option>
         </select>
       </td>
-      <td v-show="job===2">
-        <select v-model.trim.number="weapon_speed" @change="weapon_speed_cal">
+      <td data-label="무기" v-show="job===2">
+        <select aria-label="무기" v-model.trim.number="weapon_speed" @change="weapon_speed_cal">
           <option disabled value="">선택</option>
           <option value="1.8">고대,원시</option>
           <option value="2">콜로,월보</option>
         </select>
       </td>
-      <td v-show="job===3">
-        <select v-model.trim.number="weapon_speed" @change="weapon_speed_cal">
+      <td data-label="무기" v-show="job===3">
+        <select aria-label="무기" v-model.trim.number="weapon_speed" @change="weapon_speed_cal">
           <option disabled value="">선택</option>
           <option value="2.4">고대,원시</option>
           <option value="2.5">콜로,월보</option>
         </select>
       </td>
-      <td>
-        <select v-model.trim.number="stat" @change="weapon_speed_cal">
+      <td data-label="공속스탯">
+        <select aria-label="공속스탯" v-model.trim.number="stat" @change="weapon_speed_cal">
           <option disabled value="">선택</option>
           <option value="0">회색</option>
           <option value="0.1">파란색</option>
@@ -101,8 +86,8 @@
           <option value="0.3">보라색</option>
         </select>
       </td>
-      <td>
-        <select v-model.trim.number="personality" @change="weapon_speed_cal">
+      <td data-label="성격">
+        <select aria-label="성격" v-model.trim.number="personality" @change="weapon_speed_cal">
           <option disabled value="">선택</option>
           <option value="0">효과 없음</option>
           <option value="-0.1">둔한</option>
@@ -110,16 +95,16 @@
           <option value="0.1">날쌘돌이</option>
         </select>
       </td>
-      <td>
-        <input v-model.trim.number="secret" max="10" min="0" onfocus="this.value=''" placeholder="입력(%)" step="0.1"
+      <td data-label="비법">
+        <input aria-label="비법" v-model.trim.number="secret" max="10" min="0" onfocus="this.value=''" placeholder="입력(%)" step="0.1"
                type="number" @input="weapon_speed_cal">
       </td>
-      <td>
-        <input v-model.trim.number="union_speed" max="5" min="0" onfocus="this.value=''" placeholder="입력(%)" type="number"
+      <td data-label="연합공속">
+        <input aria-label="연합공속" v-model.trim.number="union_speed" max="5" min="0" onfocus="this.value=''" placeholder="입력(%)" type="number"
                @input="weapon_speed_cal">
       </td>
-      <td>
-        <select v-model.trim.number="pet_equipment" @change="weapon_speed_cal">
+      <td data-label="펫장비">
+        <select aria-label="펫장비" v-model.trim.number="pet_equipment" @change="weapon_speed_cal">
           <option disabled value="">선택</option>
           <option value="0">없음</option>
           <option value="6">B</option>
@@ -127,8 +112,8 @@
           <option value="12">S</option>
         </select>
       </td>
-      <td>
-        <select v-model.trim.number="quicken" @change="weapon_speed_cal">
+      <td data-label="퀴큰">
+        <select aria-label="퀴큰" v-model.trim.number="quicken" @change="weapon_speed_cal">
           <option disabled value="">선택</option>
           <option value="1">Lv.0</option>
           <option value="1.1">Lv.1</option>
@@ -138,8 +123,8 @@
           <option value="1.5">Lv.5</option>
         </select>
       </td>
-      <td>
-        <select v-model.trim.number="fury" @change="weapon_speed_cal">
+      <td data-label="퓨리">
+        <select aria-label="퓨리" v-model.trim.number="fury" @change="weapon_speed_cal">
           <option disabled value="">선택</option>
           <option value="1">Lv.0</option>
           <option value="2.38">Lv.1</option>
@@ -990,6 +975,8 @@
   <div class="maker">
     <div v-for="(credit, i) in currentCredits" :key="i">{{ credit.role }}) {{ credit.name }}</div>
   </div>
+    </main>
+  </div>
 </template>
 
 <script>
@@ -1000,6 +987,7 @@ import { equipGrades, equipTierHeaders, equipGradeColors } from './equipGradeDat
 import { relics, relicLevelUp } from './relicData';
 import { uniques, uniqueModes, uniqueTimeline } from './uniqueData';
 import ReferenceTables from './ReferenceTables.vue';
+import SiteNavigation from './SiteNavigation.vue';
 import JobSkills from './JobSkills.vue';
 import WorldBossWeapons from './WorldBossWeapons.vue';
 import RelicCalculator from './RelicCalculator.vue';
@@ -1023,7 +1011,7 @@ const JOB_COLORS = {
 
 export default {
   name: 'App',
-  components: { ReferenceTables, RelicCalculator, JobSkills, WorldBossWeapons },
+  components: { SiteNavigation, ReferenceTables, RelicCalculator, JobSkills, WorldBossWeapons },
     data() {
       return {
               // Common
@@ -3202,3 +3190,5 @@ h3, h4 {
 .reward-col-token { width: 23%; }
 .reward-col-gem { width: 23%; }
 </style>
+
+<style src="./guideTheme.css"></style>
