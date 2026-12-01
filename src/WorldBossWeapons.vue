@@ -36,11 +36,15 @@ export default {
 };
 </script>
 <style scoped>
-.worldboss-guide { max-width: 1100px; margin: 24px auto; padding: 0 16px; text-align: left; color: #243447; line-height: 1.65; }
+.worldboss-guide { max-width: 1200px; box-sizing: border-box; margin: 24px auto; padding: 0 16px; text-align: left; color: #243447; line-height: 1.65; }
 h3 { text-align: center; } h4 { margin: 28px 0 10px; font-size: 1.1rem; } h5 { margin: 0; font-size: 1.05rem; }
 .note { color: #586779; font-size: .9rem; } a { color: #245ca6; }
 .table-scroll { overflow-x: auto; } table { table-layout: auto; width: 100%; border-collapse: collapse; margin: 12px 0; min-width: 530px; }
-.weapon-table { min-width: 700px; } caption { text-align: left; color: #586779; font-size: .9rem; padding-bottom: 8px; }
+.weapon-table { min-width: 700px; table-layout: fixed; }
+.weapon-table th:nth-child(1) { width: 13%; }
+.weapon-table th:nth-child(2) { width: 19%; }
+.weapon-table th:nth-child(3) { width: 21%; }
+.weapon-table tbody th { background: transparent; } caption { text-align: left; color: #586779; font-size: .9rem; padding-bottom: 8px; }
 th, td { border: 1px solid #d8e1eb; padding: 12px; text-align: left; word-break: keep-all; white-space: normal; }
 thead th { background: #edf3fa; } tbody th { font-weight: 600; } tbody tr:nth-child(even) { background: #f8fafc; }
 .hero-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

@@ -1959,6 +1959,8 @@ table {
 
 body {
   margin: 0 auto;
+  width: 100%;
+  max-width: 1200px;
 }
 
 th {
@@ -2176,13 +2178,10 @@ h3, h4 {
 
 
 @media (min-width: 600px) {
-  body {
-    width: 600px;
-  }
-
   .black-bg {
     box-sizing: border-box;
-    width: 600px;
+    width: 100%;
+    max-width: 1200px;
     height: 100%;
     background: rgba(0, 0, 0, 0.5);
     position: fixed;
@@ -2190,7 +2189,10 @@ h3, h4 {
   }
 
   .white-bg {
-    width: calc(600px - 40px - 40px);
+    width: calc(100% - 80px);
+    max-width: 520px;
+    left: 50%;
+    transform: translateX(-50%);
     position: absolute;
     top: 30%;
     background: white;
