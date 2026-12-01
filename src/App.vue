@@ -35,11 +35,13 @@
     <button :class="{ active: activeTab === 'tempering' }" @click="activeTab = 'tempering'">담금질 옵션</button>
     <button :class="{ active: activeTab === 'personalities' }" @click="activeTab = 'personalities'">성격</button>
     <button :class="{ active: activeTab === 'jobSkills' }" @click="activeTab = 'jobSkills'">직업 / 스킬</button>
+    <button :class="{ active: activeTab === 'worldBossWeapons' }" @click="activeTab = 'worldBossWeapons'">월보 무기</button>
   </div>
 
   <ReferenceTables v-show="activeTab === 'tempering'" kind="tempering" />
   <ReferenceTables v-show="activeTab === 'personalities'" kind="personalities" />
   <JobSkills v-show="activeTab === 'jobSkills'" />
+  <WorldBossWeapons v-show="activeTab === 'worldBossWeapons'" />
 
   <!-- Attack Speed Calculator -->
   <div v-show="activeTab === 'attack'">
@@ -999,6 +1001,7 @@ import { relics, relicLevelUp } from './relicData';
 import { uniques, uniqueModes, uniqueTimeline } from './uniqueData';
 import ReferenceTables from './ReferenceTables.vue';
 import JobSkills from './JobSkills.vue';
+import WorldBossWeapons from './WorldBossWeapons.vue';
 import RelicCalculator from './RelicCalculator.vue';
 
 const BOX_SOURCES = ['반짝A', '반짝B', '촌비'];
@@ -1020,7 +1023,7 @@ const JOB_COLORS = {
 
 export default {
   name: 'App',
-  components: { ReferenceTables, RelicCalculator, JobSkills },
+  components: { ReferenceTables, RelicCalculator, JobSkills, WorldBossWeapons },
     data() {
       return {
               // Common
@@ -1045,6 +1048,7 @@ export default {
                 tempering: [{ role: '제작', name: 'Stella 꼬뱀별' }],
                 personalities: [{ role: '제작', name: 'Stella 꼬뱀별' }],
                 jobSkills: [{ role: '제작', name: 'Stella 꼬뱀별' }],
+                worldBossWeapons: [{ role: '제작', name: 'Stella 꼬뱀별' }],
               },
         // Attack Speed Calculator
         job: '',
